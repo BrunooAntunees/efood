@@ -1,232 +1,177 @@
 import styled from 'styled-components'
 import { Link } from 'react-router-dom'
+import estrela from '../assets/images/estrela.svg'
+import { cores } from '../styles/GlobalStyles'
+
+const textoHioki =
+  'Peça já o melhor da culinária japonesa no conforto da sua casa! Sushis frescos, sashimis deliciosos e pratos quentes irresistíveis. Entrega rápida, embalagens cuidadosas e qualidade garantida. Experimente o Japão sem sair do lar com nosso delivery!'
+
+const textoDolce =
+  'A La Dolce Vita Trattoria leva a autêntica cozinha italiana até você! Desfrute de massas caseiras, pizzas deliciosas e risotos incríveis, tudo no conforto do seu lar. Entrega rápida, pratos bem embalados e sabor inesquecível. Peça já!'
 
 const restaurantes = [
   {
     id: 1,
     nome: 'Hioki Sushi',
     categoria: 'Japonesa',
-    descricao: 'Peixes frescos e pratos tradicionais da culinária japonesa.',
+    descricao: textoHioki,
     nota: '4.9',
     destaque: true,
     imagem: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800'
   },
   {
     id: 2,
-    nome: 'La Dolce Vita',
+    nome: 'La Dolce Vita Trattoria',
     categoria: 'Italiana',
-    descricao: 'Massas artesanais e sabores tradicionais da Itália.',
-    nota: '4.7',
-    destaque: true,
+    descricao: textoDolce,
+    nota: '4.6',
+    destaque: false,
     imagem: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=800'
   },
   {
     id: 3,
-    nome: 'Burger House',
-    categoria: 'Hambúrguer',
-    descricao: 'Hambúrgueres preparados com ingredientes selecionados.',
-    nota: '4.8',
+    nome: 'La Dolce Vita Trattoria',
+    categoria: 'Italiana',
+    descricao: textoDolce,
+    nota: '4.6',
     destaque: false,
-    imagem: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800'
+    imagem: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=800'
   },
   {
     id: 4,
-    nome: 'Pizza & Cia',
-    categoria: 'Pizza',
-    descricao: 'Pizzas artesanais com diversos sabores.',
+    nome: 'La Dolce Vita Trattoria',
+    categoria: 'Italiana',
+    descricao: textoDolce,
     nota: '4.6',
     destaque: false,
-    imagem: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800'
+    imagem: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=800'
   },
   {
     id: 5,
-    nome: 'Sabor Brasileiro',
-    categoria: 'Brasileira',
-    descricao: 'Pratos brasileiros preparados com muito sabor.',
-    nota: '4.8',
+    nome: 'La Dolce Vita Trattoria',
+    categoria: 'Italiana',
+    descricao: textoDolce,
+    nota: '4.6',
     destaque: false,
-    imagem: 'https://images.unsplash.com/photo-1547592180-85f173990554?w=800'
+    imagem: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=800'
   },
   {
     id: 6,
-    nome: 'Cantina Italiana',
+    nome: 'La Dolce Vita Trattoria',
     categoria: 'Italiana',
-    descricao: 'Receitas tradicionais da cozinha italiana.',
-    nota: '4.7',
+    descricao: textoDolce,
+    nota: '4.6',
     destaque: false,
-    imagem: 'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=800'
+    imagem: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=800'
   }
 ]
 
 const Container = styled.main`
-  width: 100%;
   max-width: 1024px;
-  margin: 48px auto 64px;
+  margin: 80px auto;
   padding: 0 20px;
-
-  @media (max-width: 480px) {
-    margin: 28px auto 40px;
-    padding: 0 16px;
-  }
 `
 
-const Titulo = styled.h2`
-  color: #e66767;
-  font-size: 28px;
-  margin-bottom: 28px;
-
-  @media (max-width: 480px) {
-    font-size: 24px;
-    margin-bottom: 20px;
-  }
-`
-
-const Lista = styled.div`
+const Lista = styled.ul`
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px 24px;
+  grid-template-columns: repeat(2, 472px);
+  justify-content: center;
+  gap: 48px 80px;
 
-  @media (max-width: 650px) {
+  @media (max-width: 1100px) {
     grid-template-columns: 1fr;
-    gap: 24px;
+    max-width: 472px;
+    margin: 0 auto;
   }
 `
 
-const Card = styled.article`
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  background: #fff;
-  color: #4b4b4b;
-  border: 1px solid #e66767;
+const Card = styled.li`
   position: relative;
-`
-
-const ImagemContainer = styled.div`
-  position: relative;
-  height: 200px;
-
-  @media (max-width: 480px) {
-    height: 190px;
-  }
+  background-color: #fff;
+  border: 1px solid ${cores.coral};
+  color: ${cores.coral};
 `
 
 const Imagem = styled.img`
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
   display: block;
+  width: 100%;
+  height: 217px;
+  object-fit: cover;
 `
 
-const Etiqueta = styled.span`
+const Tags = styled.div`
   position: absolute;
-  top: 12px;
-  right: 12px;
-  background: #e66767;
-  color: white;
-  padding: 8px 12px;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 8px;
+`
+
+const Tag = styled.span`
+  background-color: ${cores.coral};
+  color: ${cores.pessego};
   font-size: 12px;
   font-weight: bold;
+  padding: 6px 4px;
 `
 
 const Informacoes = styled.div`
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 20px;
-
-  @media (max-width: 480px) {
-    padding: 16px;
-  }
+  padding: 8px;
 `
 
 const Linha = styled.div`
-  width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
-`
-
-const Nome = styled.h3`
-  color: #e66767;
-  font-size: 20px;
-
-  @media (max-width: 480px) {
-    font-size: 18px;
-  }
-`
-
-const Nota = styled.span`
+  font-size: 18px;
   font-weight: bold;
-  white-space: nowrap;
-  font-size: 14px;
-`
 
-const Categoria = styled.span`
-  display: inline-block;
-  background: #fff0f0;
-  color: #e66767;
-  padding: 6px 10px;
-  font-size: 12px;
-  margin-bottom: 12px;
+  span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
 `
 
 const Descricao = styled.p`
   font-size: 14px;
-  line-height: 1.5;
-  margin-bottom: 20px;
+  line-height: 22px;
+  margin: 16px 0;
 `
 
 const Botao = styled(Link)`
   display: inline-block;
-  text-align: center;
-  background: #e66767;
-  color: white;
-  padding: 11px 18px;
+  background-color: ${cores.coral};
+  color: ${cores.pessego};
   font-size: 14px;
   font-weight: bold;
-  margin-top: auto;
-
-  &:hover {
-    background: #c94c4c;
-  }
+  padding: 4px 6px;
 `
 
 function Home() {
   return (
     <Container>
-      <Titulo>Restaurantes</Titulo>
-
       <Lista>
         {restaurantes.map((restaurante) => (
           <Card key={restaurante.id}>
-            <ImagemContainer>
-              <Imagem
-                src={restaurante.imagem}
-                alt={restaurante.nome}
-              />
+            <Imagem src={restaurante.imagem} alt={restaurante.nome} />
 
-              {restaurante.destaque && (
-                <Etiqueta>Destaque da semana</Etiqueta>
-              )}
-            </ImagemContainer>
+            <Tags>
+              {restaurante.destaque && <Tag>Destaque da semana</Tag>}
+              <Tag>{restaurante.categoria}</Tag>
+            </Tags>
 
             <Informacoes>
               <Linha>
-                <Nome>{restaurante.nome}</Nome>
-                <Nota>★ {restaurante.nota}</Nota>
+                <h3>{restaurante.nome}</h3>
+                <span>
+                  {restaurante.nota} <img src={estrela} alt="" />
+                </span>
               </Linha>
-
-              <Categoria>{restaurante.categoria}</Categoria>
 
               <Descricao>{restaurante.descricao}</Descricao>
 
-              <Botao to={`/restaurante/${restaurante.id}`}>
-                Saiba mais
-              </Botao>
+              <Botao to={`/restaurante/${restaurante.id}`}>Saiba mais</Botao>
             </Informacoes>
           </Card>
         ))}

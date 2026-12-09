@@ -1,86 +1,121 @@
 import styled from 'styled-components'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
+import fundo from '../assets/images/fundo.png'
+import logo from '../assets/images/logo.svg'
+import { cores } from '../styles/GlobalStyles'
 
-const HeaderContainer = styled.header`
-  width: 100%;
-  background: #e66767;
-  padding: 24px 20px;
+const Hero = styled.header`
+  background-image: url(${fundo});
+  background-color: ${cores.pessego};
+  text-align: center;
+  height: 384px;
+  padding-top: 40px;
+
+  h1 {
+    max-width: 540px;
+    margin: 138px auto 0;
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 42px;
+    color: ${cores.coral};
+  }
+
+  @media (max-width: 650px) {
+    h1 {
+      font-size: 24px;
+      line-height: 30px;
+      margin: 80px auto 0;
+      padding: 0 16px;
+    }
+  }
+`
+
+const Barra = styled.header`
+  background-image: url(${fundo});
+  background-color: ${cores.pessego};
+  height: 186px;
 `
 
 const Conteudo = styled.div`
   max-width: 1024px;
+  height: 100%;
   margin: 0 auto;
+  padding: 0 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  font-size: 18px;
+  font-weight: 900;
+  color: ${cores.coral};
 
-  @media (max-width: 480px) {
-    flex-direction: column;
-    gap: 16px;
+  > * {
+    flex: 1;
+  }
+
+  @media (max-width: 650px) {
+    font-size: 12px;
   }
 `
 
-const Logo = styled(Link)`
-  color: #fff;
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: -1px;
-`
+const LogoLink = styled(Link)`
+  text-align: center;
 
-const Navegacao = styled.nav`
-  display: flex;
-  align-items: center;
-  gap: 28px;
+  img {
+    max-width: 100%;
+  }
 
-  @media (max-width: 480px) {
-    gap: 18px;
+  @media (max-width: 650px) {
+    img {
+      width: 80px;
+    }
   }
 `
 
-const LinkNav = styled(Link)`
-  color: #fff;
-  font-size: 15px;
-  font-weight: 700;
-
-  &:hover {
-    opacity: 0.8;
-  }
+const LinkRestaurantes = styled(Link)`
+  text-align: left;
 `
 
 const CarrinhoBotao = styled.button`
-  background: #fff;
-  color: #e66767;
+  background: none;
   border: none;
-  border-radius: 4px;
-  padding: 11px 18px;
-  font-size: 14px;
-  font-weight: 700;
+  text-align: right;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
   cursor: pointer;
-
-  &:hover {
-    background: #fff0f0;
-  }
 `
 
 function Header() {
   const { itens, abrirCarrinho } = useCart()
+  const { pathname } = useLocation()
+  const ehHome = pathname === '/'
+
+  if (ehHome) {
+    return (
+      <Hero>
+        <Link to="/">
+          <img src={logo} alt="efood" />
+        </Link>
+        <h1>Viva experiências gastronômicas no conforto da sua casa</h1>
+      </Hero>
+    )
+  }
 
   return (
-    <HeaderContainer>
+    <Barra>
       <Conteudo>
-        <Logo to="/">efood</Logo>
+        <LinkRestaurantes to="/">Restaurantes</LinkRestaurantes>
 
-        <Navegacao>
-          <LinkNav to="/">Restaurantes</LinkNav>
+        <LogoLink to="/">
+          <img src={logo} alt="efood" />
+        </LogoLink>
 
-          <CarrinhoBotao type="button" onClick={abrirCarrinho}>
-            Carrinho ({itens.length})
-          </CarrinhoBotao>
-        </Navegacao>
+        <CarrinhoBotao type="button" onClick={abrirCarrinho}>
+          {itens.length} produto(s) no carrinho
+        </CarrinhoBotao>
       </Conteudo>
-    </HeaderContainer>
+    </Barra>
   )
 }
 

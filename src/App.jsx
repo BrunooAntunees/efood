@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import GlobalStyle from './styles/GlobalStyles.js'
 import Header from './components/Header'
+import Footer from './components/Footer'
 
 import Home from './pages/Home'
 import Restaurante from './pages/Restaurante'
@@ -23,6 +24,8 @@ function App() {
           <Route path="/restaurante/:id" element={<Restaurante />} />
           <Route path="/checkout" element={<Checkout />} />
         </Routes>
+
+        <Footer />
 
         <Carrinho />
       </BrowserRouter>

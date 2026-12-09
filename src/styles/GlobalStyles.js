@@ -1,15 +1,23 @@
 import { createGlobalStyle } from 'styled-components'
 
+export const cores = {
+  coral: '#E66767',
+  pessego: '#FFEBD9',
+  creme: '#FFF8F2'
+}
+
 const GlobalStyle = createGlobalStyle`
   * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: 'Roboto', sans-serif;
+    list-style: none;
   }
 
   body {
-    background-color: #fff8f2;
+    background-color: ${cores.creme};
+    color: ${cores.coral};
   }
 
   a {

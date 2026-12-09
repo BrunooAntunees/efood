@@ -2,6 +2,7 @@ import { useState } from 'react'
 import styled from 'styled-components'
 import { Link, useParams } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
+import { cores } from '../styles/GlobalStyles'
 
 const restaurantes = {
   1: {
@@ -90,149 +91,122 @@ const restaurantes = {
   }
 }
 
-const Container = styled.main`
-  max-width: 1024px;
-  margin: 40px auto 64px;
-  padding: 0 20px;
-
-  @media (max-width: 480px) {
-    margin: 24px auto 40px;
-    padding: 0 16px;
-  }
-`
-
-const Cabecalho = styled.header`
+const Banner = styled.header`
   position: relative;
   height: 280px;
-  overflow: hidden;
-  margin-bottom: 40px;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
 
-  img {
-    width: 100%;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.56);
+  }
+
+  .conteudo {
+    position: relative;
+    z-index: 1;
+    max-width: 1024px;
     height: 100%;
-    object-fit: cover;
-    display: block;
+    margin: 0 auto;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 
-  @media (max-width: 600px) {
-    height: 220px;
-    margin-bottom: 30px;
+  .categoria {
+    font-size: 32px;
+    font-weight: 100;
+  }
+
+  .nome {
+    font-size: 32px;
+    font-weight: 900;
+  }
+
+  @media (max-width: 650px) {
+    height: 200px;
+
+    .categoria,
+    .nome {
+      font-size: 22px;
+    }
   }
 `
 
-const Sobreposicao = styled.div`
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent 25%, rgba(0, 0, 0, 0.75));
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 28px;
-  color: white;
-
-  @media (max-width: 600px) {
-    padding: 18px;
-  }
-`
-
-const Categoria = styled.p`
-  font-size: 14px;
-  margin-bottom: 8px;
+const Container = styled.main`
+  max-width: 1024px;
+  margin: 56px auto 120px;
+  padding: 0 16px;
 `
 
 const Titulo = styled.h2`
-  font-size: 30px;
-  margin-bottom: 8px;
-
-  @media (max-width: 600px) {
-    font-size: 24px;
-  }
+  font-size: 24px;
+  margin-bottom: 16px;
 `
 
-const TituloPratos = styled.h3`
-  color: #e66767;
-  font-size: 26px;
-  margin-bottom: 24px;
-  text-align: center;
-`
-
-const Lista = styled.div`
+const Lista = styled.ul`
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  width: 100%;
+  grid-template-columns: repeat(3, 320px);
+  justify-content: center;
+  gap: 32px;
 
-  @media (max-width: 800px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (max-width: 1100px) {
+    grid-template-columns: repeat(2, 320px);
   }
 
-  @media (max-width: 520px) {
-    grid-template-columns: 1fr;
-    gap: 20px;
+  @media (max-width: 720px) {
+    grid-template-columns: minmax(0, 320px);
   }
 `
 
-const Prato = styled.article`
-  min-width: 0;
+const Prato = styled.li`
   display: flex;
   flex-direction: column;
-  background: white;
-  border: 1px solid #e66767;
-  overflow: hidden;
+  background-color: ${cores.coral};
+  color: ${cores.pessego};
+  padding: 8px;
 `
 
 const ImagemPrato = styled.img`
-  width: 100%;
-  height: 170px;
-  object-fit: cover;
   display: block;
+  width: 100%;
+  height: 167px;
+  object-fit: cover;
 `
 
-const Informacoes = styled.div`
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 18px;
-`
-
-const NomePrato = styled.h4`
-  color: #e66767;
-  font-size: 18px;
-  margin-bottom: 10px;
+const NomePrato = styled.h3`
+  font-size: 16px;
+  font-weight: 900;
+  margin: 8px 0;
 `
 
 const Descricao = styled.p`
   font-size: 14px;
-  line-height: 1.5;
-`
-
-const Preco = styled.p`
-  font-weight: bold;
-  margin-top: 15px;
-  font-size: 18px;
+  line-height: 22px;
+  margin-bottom: 8px;
 `
 
 const Botao = styled.button`
   width: 100%;
-  background: #e66767;
-  color: white;
-  border: none;
-  padding: 12px;
   margin-top: auto;
+  background-color: ${cores.pessego};
+  color: ${cores.coral};
+  border: none;
+  padding: 4px 0;
+  font-size: 14px;
   font-weight: bold;
   cursor: pointer;
-
-  &:hover {
-    background: #c94c4c;
-  }
 `
 
 const FundoModal = styled.div`
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(0, 0, 0, 0.75);
+  background: rgba(0, 0, 0, 0.8);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -241,33 +215,30 @@ const FundoModal = styled.div`
 
 const Modal = styled.div`
   position: relative;
-  background: #e66767;
-  color: white;
+  background-color: ${cores.coral};
+  color: ${cores.pessego};
   width: 100%;
-  max-width: 800px;
+  max-width: 1024px;
   padding: 32px;
   display: flex;
-  align-items: center;
-  gap: 28px;
+  gap: 24px;
 
-  @media (max-width: 600px) {
+  @media (max-width: 700px) {
     flex-direction: column;
-    align-items: stretch;
     max-height: 90vh;
     overflow-y: auto;
-    padding: 22px;
-    gap: 18px;
+    padding: 24px 16px;
   }
 `
 
 const ImagemModal = styled.img`
-  width: 300px;
-  height: 250px;
+  width: 280px;
+  height: 280px;
   object-fit: cover;
 
-  @media (max-width: 600px) {
+  @media (max-width: 700px) {
     width: 100%;
-    height: 190px;
+    height: 200px;
   }
 `
 
@@ -279,45 +250,36 @@ const ConteudoModal = styled.div`
 `
 
 const NomeModal = styled.h3`
-  font-size: 24px;
-  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 900;
+  margin-bottom: 16px;
 `
 
 const TextoModal = styled.p`
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 22px;
   margin-bottom: 16px;
-`
-
-const PrecoModal = styled.p`
-  font-size: 20px;
-  font-weight: bold;
-  margin-top: auto;
 `
 
 const Fechar = styled.button`
   position: absolute;
   top: 8px;
-  right: 14px;
+  right: 8px;
   border: none;
   background: transparent;
-  color: white;
-  font-size: 30px;
+  color: ${cores.pessego};
+  font-size: 24px;
   cursor: pointer;
 `
 
 const BotaoModal = styled.button`
-  background: #fff;
-  color: #e66767;
+  background-color: ${cores.pessego};
+  color: ${cores.coral};
   border: none;
-  padding: 12px 18px;
-  margin-top: 18px;
+  padding: 4px 8px;
+  font-size: 14px;
   font-weight: bold;
   cursor: pointer;
-
-  &:hover {
-    background: #fff0f0;
-  }
 `
 
 function Restaurante() {
@@ -350,76 +312,62 @@ function Restaurante() {
   }
 
   return (
-    <Container>
-      <Cabecalho>
-        <img src={restaurante.imagem} alt={restaurante.nome} />
+    <>
+      <Banner style={{ backgroundImage: `url(${restaurante.imagem})` }}>
+        <div className="conteudo">
+          <p className="categoria">{restaurante.categoria}</p>
+          <h2 className="nome">{restaurante.nome}</h2>
+        </div>
+      </Banner>
 
-        <Sobreposicao>
-          <Categoria>{restaurante.categoria}</Categoria>
-          <Titulo>{restaurante.nome}</Titulo>
-          <p>{restaurante.descricao}</p>
-        </Sobreposicao>
-      </Cabecalho>
-
-      <TituloPratos>Cardápio</TituloPratos>
-
-      <Lista>
-        {restaurante.pratos.map((prato) => (
-          <Prato key={prato.id}>
-            <ImagemPrato src={prato.imagem} alt={prato.nome} />
-
-            <Informacoes>
+      <Container>
+        <Lista>
+          {restaurante.pratos.map((prato) => (
+            <Prato key={prato.id}>
+              <ImagemPrato src={prato.imagem} alt={prato.nome} />
               <NomePrato>{prato.nome}</NomePrato>
               <Descricao>{prato.descricao}</Descricao>
-              <Preco>{formatarPreco(prato.preco)}</Preco>
-
-              <Botao
-                type="button"
-                onClick={() => setPratoSelecionado(prato)}
-              >
-                Mais detalhes
-              </Botao>
-            </Informacoes>
-          </Prato>
-        ))}
-      </Lista>
-
-      {pratoSelecionado && (
-        <FundoModal onClick={() => setPratoSelecionado(null)}>
-          <Modal
-            role="dialog"
-            aria-modal="true"
-            aria-label={`Detalhes de ${pratoSelecionado.nome}`}
-            onClick={(event) => event.stopPropagation()}
-          >
-            <Fechar
-              type="button"
-              aria-label="Fechar detalhes"
-              onClick={() => setPratoSelecionado(null)}
-            >
-              ×
-            </Fechar>
-
-            <ImagemModal
-              src={pratoSelecionado.imagem}
-              alt={pratoSelecionado.nome}
-            />
-
-            <ConteudoModal>
-              <NomeModal>{pratoSelecionado.nome}</NomeModal>
-              <TextoModal>{pratoSelecionado.descricao}</TextoModal>
-              <PrecoModal>
-                {formatarPreco(pratoSelecionado.preco)}
-              </PrecoModal>
-
-              <BotaoModal type="button" onClick={adicionarPrato}>
+              <Botao type="button" onClick={() => setPratoSelecionado(prato)}>
                 Adicionar ao carrinho
-              </BotaoModal>
-            </ConteudoModal>
-          </Modal>
-        </FundoModal>
-      )}
-    </Container>
+              </Botao>
+            </Prato>
+          ))}
+        </Lista>
+
+        {pratoSelecionado && (
+          <FundoModal onClick={() => setPratoSelecionado(null)}>
+            <Modal
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Detalhes de ${pratoSelecionado.nome}`}
+              onClick={(event) => event.stopPropagation()}
+            >
+              <Fechar
+                type="button"
+                aria-label="Fechar detalhes"
+                onClick={() => setPratoSelecionado(null)}
+              >
+                ×
+              </Fechar>
+
+              <ImagemModal
+                src={pratoSelecionado.imagem}
+                alt={pratoSelecionado.nome}
+              />
+
+              <ConteudoModal>
+                <NomeModal>{pratoSelecionado.nome}</NomeModal>
+                <TextoModal>{pratoSelecionado.descricao}</TextoModal>
+
+                <BotaoModal type="button" onClick={adicionarPrato}>
+                  Adicionar ao carrinho - {formatarPreco(pratoSelecionado.preco)}
+                </BotaoModal>
+              </ConteudoModal>
+            </Modal>
+          </FundoModal>
+        )}
+      </Container>
+    </>
   )
 }
 

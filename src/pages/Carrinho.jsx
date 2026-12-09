@@ -1,6 +1,7 @@
 import styled from 'styled-components'
 import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
+import { cores } from '../styles/GlobalStyles'
 
 const Fundo = styled.div`
   position: fixed;
@@ -8,7 +9,7 @@ const Fundo = styled.div`
   z-index: 1000;
   display: flex;
   justify-content: flex-end;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(0, 0, 0, 0.73);
 `
 
 const Painel = styled.aside`
@@ -16,102 +17,103 @@ const Painel = styled.aside`
   max-width: 100%;
   height: 100%;
   overflow-y: auto;
-  background: #e66767;
+  background-color: ${cores.coral};
+  color: ${cores.pessego};
   padding: 32px 8px;
-  color: #fff;
 
   @media (max-width: 480px) {
     width: 100%;
   }
 `
 
-const Titulo = styled.h2`
-  font-size: 18px;
-  margin-bottom: 24px;
+const Vazio = styled.p`
+  font-size: 14px;
+  line-height: 22px;
+  text-align: center;
+  margin-bottom: 16px;
 `
 
-const Fechar = styled.button`
-  display: block;
-  margin: 0 0 24px auto;
-  padding: 6px 12px;
+const Lista = styled.ul`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`
+
+const Item = styled.li`
+  position: relative;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background-color: ${cores.pessego};
+  color: ${cores.coral};
+
+  img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 16px;
+  }
+
+  p {
+    font-size: 14px;
+  }
+`
+
+const BotaoRemover = styled.button`
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 16px;
+  height: 16px;
+  padding: 0;
   border: none;
-  background: #fff;
-  color: #e66767;
-  font-weight: bold;
+  background: transparent;
+  color: ${cores.coral};
+  cursor: pointer;
+
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
 `
 
-const Item = styled.div`
+const Total = styled.div`
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 16px 0;
-  margin-bottom: 16px;
-  background: #ffe8d6;
-  color: #e66767;
-`
-
-const Informacoes = styled.div`
-  padding: 8px;
-`
-
-const Nome = styled.h3`
-  font-size: 16px;
-  margin-bottom: 8px;
-`
-
-const Preco = styled.p`
+  margin: 40px 0 16px;
   font-size: 14px;
   font-weight: bold;
 `
 
-const BotaoRemover = styled.button`
-  border: none;
-  background: transparent;
-  color: #e66767;
-  font-size: 12px;
-  font-weight: bold;
-  text-decoration: underline;
-  padding: 8px;
-`
-
-const Total = styled.h3`
-  font-size: 16px;
-  margin: 24px 0;
-`
-
-const Botao = styled(Link)`
+const BotaoAcao = styled(Link)`
   display: block;
   width: 100%;
-  padding: 12px;
-  margin-top: 12px;
-  background: #ffe8d6;
-  color: #e66767;
+  padding: 4px 0;
+  background-color: ${cores.pessego};
+  color: ${cores.coral};
   text-align: center;
+  font-size: 14px;
   font-weight: bold;
-  border: none;
 `
 
-const BotaoAcao = styled.button`
-  display: block;
-  width: 100%;
-  padding: 12px;
-  margin-top: 12px;
-  background: #ffe8d6;
-  color: #e66767;
-  font-weight: bold;
-  border: none;
-`
+function IconeLixeira() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M9 3h6l1 2h4v2H4V5h4l1-2zm-3 6h12l-1 12H7L6 9zm4 2v8h2v-8h-2zm4 0v8h2v-8h-2z" />
+    </svg>
+  )
+}
 
 function Carrinho() {
-  const {
-    itens,
-    removerDoCarrinho,
-    limparCarrinho,
-    total,
-    carrinhoAberto,
-    fecharCarrinho
-  } = useCart()
+  const { itens, removerDoCarrinho, total, carrinhoAberto, fecharCarrinho } =
+    useCart()
 
   function formatarPreco(valor) {
     return valor.toLocaleString('pt-BR', {
@@ -126,49 +128,48 @@ function Carrinho() {
 
   return (
     <Fundo onClick={fecharCarrinho}>
-      <Painel onClick={(evento) => evento.stopPropagation()}>
-        <Fechar onClick={fecharCarrinho}>
-          Fechar
-        </Fechar>
-
-        <Titulo>Seu carrinho</Titulo>
-
+      <Painel
+        role="dialog"
+        aria-modal="true"
+        aria-label="Carrinho"
+        onClick={(evento) => evento.stopPropagation()}
+      >
         {itens.length === 0 ? (
-          <p>Seu carrinho está vazio.</p>
+          <Vazio>
+            O carrinho está vazio, adicione pelo menos um produto para
+            continuar com a compra.
+          </Vazio>
         ) : (
-          itens.map((item, index) => (
-            <Item key={`${item.id}-${index}`}>
-              <Informacoes>
-                <Nome>{item.nome}</Nome>
-                <Preco>{formatarPreco(item.preco)}</Preco>
-              </Informacoes>
-
-              <BotaoRemover
-                onClick={() => removerDoCarrinho(item.id)}
-              >
-                Remover
-              </BotaoRemover>
-            </Item>
-          ))
-        )}
-
-        <Total>Total: {formatarPreco(total)}</Total>
-
-        {itens.length > 0 && (
           <>
-            <BotaoAcao onClick={limparCarrinho}>
-              Limpar carrinho
-            </BotaoAcao>
+            <Lista>
+              {itens.map((item, index) => (
+                <Item key={`${item.id}-${index}`}>
+                  <img src={item.imagem} alt={item.nome} />
+                  <div>
+                    <h3>{item.nome}</h3>
+                    <p>{formatarPreco(item.preco)}</p>
+                  </div>
+                  <BotaoRemover
+                    type="button"
+                    aria-label={`Remover ${item.nome}`}
+                    onClick={() => removerDoCarrinho(item.id)}
+                  >
+                    <IconeLixeira />
+                  </BotaoRemover>
+                </Item>
+              ))}
+            </Lista>
 
-            <Botao to="/checkout" onClick={fecharCarrinho}>
-              Continuar para entrega
-            </Botao>
+            <Total>
+              <span>Valor total</span>
+              <span>{formatarPreco(total)}</span>
+            </Total>
+
+            <BotaoAcao to="/checkout" onClick={fecharCarrinho}>
+              Continuar com a entrega
+            </BotaoAcao>
           </>
         )}
-
-        <Botao to="/" onClick={fecharCarrinho}>
-          Escolher mais pratos
-        </Botao>
       </Painel>
     </Fundo>
   )
