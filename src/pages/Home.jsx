@@ -61,19 +61,30 @@ const restaurantes = [
 const Container = styled.main`
   width: 100%;
   max-width: 1024px;
-  margin: 40px auto;
+  margin: 48px auto 64px;
   padding: 0 20px;
 
   @media (max-width: 480px) {
-    margin: 24px auto;
+    margin: 28px auto 40px;
     padding: 0 16px;
+  }
+`
+
+const Titulo = styled.h2`
+  color: #e66767;
+  font-size: 28px;
+  margin-bottom: 28px;
+
+  @media (max-width: 480px) {
+    font-size: 24px;
+    margin-bottom: 20px;
   }
 `
 
 const Lista = styled.div`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
+  gap: 32px 24px;
 
   @media (max-width: 650px) {
     grid-template-columns: 1fr;
@@ -83,9 +94,11 @@ const Lista = styled.div`
 
 const Card = styled.article`
   min-width: 0;
-  border: 1px solid #e66767;
-  background: white;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
   color: #4b4b4b;
+  border: 1px solid #e66767;
   position: relative;
 `
 
@@ -94,7 +107,7 @@ const ImagemContainer = styled.div`
   height: 200px;
 
   @media (max-width: 480px) {
-    height: 180px;
+    height: 190px;
   }
 `
 
@@ -114,27 +127,27 @@ const Etiqueta = styled.span`
   padding: 8px 12px;
   font-size: 12px;
   font-weight: bold;
-
-  @media (max-width: 480px) {
-    font-size: 11px;
-    padding: 7px 9px;
-  }
 `
 
 const Informacoes = styled.div`
-  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
 
   @media (max-width: 480px) {
-    padding: 14px;
+    padding: 16px;
   }
 `
 
 const Linha = styled.div`
+  width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 `
 
 const Nome = styled.h3`
@@ -164,7 +177,7 @@ const Categoria = styled.span`
 const Descricao = styled.p`
   font-size: 14px;
   line-height: 1.5;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 `
 
 const Botao = styled(Link)`
@@ -172,8 +185,10 @@ const Botao = styled(Link)`
   text-align: center;
   background: #e66767;
   color: white;
-  padding: 10px 16px;
+  padding: 11px 18px;
+  font-size: 14px;
   font-weight: bold;
+  margin-top: auto;
 
   &:hover {
     background: #c94c4c;
@@ -183,6 +198,8 @@ const Botao = styled(Link)`
 function Home() {
   return (
     <Container>
+      <Titulo>Restaurantes</Titulo>
+
       <Lista>
         {restaurantes.map((restaurante) => (
           <Card key={restaurante.id}>

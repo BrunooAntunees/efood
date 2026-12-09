@@ -92,32 +92,47 @@ const restaurantes = {
 
 const Container = styled.main`
   max-width: 1024px;
-  margin: 40px auto;
+  margin: 40px auto 64px;
   padding: 0 20px;
+
+  @media (max-width: 480px) {
+    margin: 24px auto 40px;
+    padding: 0 16px;
+  }
 `
 
 const Cabecalho = styled.header`
   position: relative;
   height: 280px;
   overflow: hidden;
-  margin-bottom: 35px;
+  margin-bottom: 40px;
 
   img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
+  }
+
+  @media (max-width: 600px) {
+    height: 220px;
+    margin-bottom: 30px;
   }
 `
 
 const Sobreposicao = styled.div`
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+  background: linear-gradient(transparent 25%, rgba(0, 0, 0, 0.75));
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 25px;
+  padding: 28px;
   color: white;
+
+  @media (max-width: 600px) {
+    padding: 18px;
+  }
 `
 
 const Categoria = styled.p`
@@ -128,28 +143,39 @@ const Categoria = styled.p`
 const Titulo = styled.h2`
   font-size: 30px;
   margin-bottom: 8px;
+
+  @media (max-width: 600px) {
+    font-size: 24px;
+  }
 `
 
 const TituloPratos = styled.h3`
   color: #e66767;
-  font-size: 24px;
-  margin-bottom: 20px;
+  font-size: 26px;
+  margin-bottom: 24px;
   text-align: center;
 `
 
 const Lista = styled.div`
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  max-width: 850px;
-  margin: 0 auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
 
-  @media (max-width: 650px) {
+  @media (max-width: 800px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 520px) {
     grid-template-columns: 1fr;
+    gap: 20px;
   }
 `
 
 const Prato = styled.article`
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
   background: white;
   border: 1px solid #e66767;
   overflow: hidden;
@@ -163,16 +189,21 @@ const ImagemPrato = styled.img`
 `
 
 const Informacoes = styled.div`
-  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px;
 `
 
 const NomePrato = styled.h4`
   color: #e66767;
-  font-size: 20px;
+  font-size: 18px;
   margin-bottom: 10px;
 `
 
 const Descricao = styled.p`
+  font-size: 14px;
   line-height: 1.5;
 `
 
@@ -188,8 +219,9 @@ const Botao = styled.button`
   color: white;
   border: none;
   padding: 12px;
-  margin-top: 15px;
+  margin-top: auto;
   font-weight: bold;
+  cursor: pointer;
 
   &:hover {
     background: #c94c4c;
@@ -200,7 +232,7 @@ const FundoModal = styled.div`
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(0, 0, 0, 0.75);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -212,26 +244,30 @@ const Modal = styled.div`
   background: #e66767;
   color: white;
   width: 100%;
-  max-width: 700px;
-  padding: 24px;
+  max-width: 800px;
+  padding: 32px;
   display: flex;
-  gap: 24px;
+  align-items: center;
+  gap: 28px;
 
   @media (max-width: 600px) {
     flex-direction: column;
+    align-items: stretch;
     max-height: 90vh;
     overflow-y: auto;
+    padding: 22px;
+    gap: 18px;
   }
 `
 
 const ImagemModal = styled.img`
-  width: 280px;
-  height: 220px;
+  width: 300px;
+  height: 250px;
   object-fit: cover;
 
   @media (max-width: 600px) {
     width: 100%;
-    height: 180px;
+    height: 190px;
   }
 `
 
@@ -243,7 +279,7 @@ const ConteudoModal = styled.div`
 `
 
 const NomeModal = styled.h3`
-  font-size: 22px;
+  font-size: 24px;
   margin-bottom: 12px;
 `
 
@@ -254,7 +290,7 @@ const TextoModal = styled.p`
 `
 
 const PrecoModal = styled.p`
-  font-size: 18px;
+  font-size: 20px;
   font-weight: bold;
   margin-top: auto;
 `
@@ -262,11 +298,11 @@ const PrecoModal = styled.p`
 const Fechar = styled.button`
   position: absolute;
   top: 8px;
-  right: 12px;
+  right: 14px;
   border: none;
   background: transparent;
   color: white;
-  font-size: 28px;
+  font-size: 30px;
   cursor: pointer;
 `
 
@@ -274,10 +310,14 @@ const BotaoModal = styled.button`
   background: #fff;
   color: #e66767;
   border: none;
-  padding: 12px 16px;
-  margin-top: 16px;
+  padding: 12px 18px;
+  margin-top: 18px;
   font-weight: bold;
   cursor: pointer;
+
+  &:hover {
+    background: #fff0f0;
+  }
 `
 
 function Restaurante() {

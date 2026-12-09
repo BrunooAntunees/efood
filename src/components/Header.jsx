@@ -4,40 +4,63 @@ import { useCart } from '../context/CartContext'
 
 const HeaderContainer = styled.header`
   width: 100%;
-  background-color: #ffe8d6;
-  padding: 32px 20px 28px;
-  text-align: center;
+  background: #e66767;
+  padding: 24px 20px;
+`
+
+const Conteudo = styled.div`
+  max-width: 1024px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  @media (max-width: 480px) {
+    flex-direction: column;
+    gap: 16px;
+  }
 `
 
 const Logo = styled(Link)`
-  display: inline-block;
-  color: #e66767;
-  font-size: 28px;
+  color: #fff;
+  font-size: 30px;
   font-weight: 800;
   letter-spacing: -1px;
-  margin-bottom: 12px;
 `
 
-const Slogan = styled.p`
-  color: #e66767;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.5;
+const Navegacao = styled.nav`
+  display: flex;
+  align-items: center;
+  gap: 28px;
+
+  @media (max-width: 480px) {
+    gap: 18px;
+  }
+`
+
+const LinkNav = styled(Link)`
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+
+  &:hover {
+    opacity: 0.8;
+  }
 `
 
 const CarrinhoBotao = styled.button`
-  display: inline-block;
-  margin-top: 16px;
-  padding: 9px 18px;
-  background: #e66767;
-  color: white;
-  font-size: 14px;
-  font-weight: bold;
+  background: #fff;
+  color: #e66767;
   border: none;
   border-radius: 4px;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
 
   &:hover {
-    background: #c94c4c;
+    background: #fff0f0;
   }
 `
 
@@ -46,17 +69,17 @@ function Header() {
 
   return (
     <HeaderContainer>
-      <Logo to="/">efood</Logo>
+      <Conteudo>
+        <Logo to="/">efood</Logo>
 
-      <Slogan>
-        Viva experiências gastronômicas
-        <br />
-        no conforto da sua casa
-      </Slogan>
+        <Navegacao>
+          <LinkNav to="/">Restaurantes</LinkNav>
 
-      <CarrinhoBotao onClick={abrirCarrinho}>
-        Carrinho ({itens.length})
-      </CarrinhoBotao>
+          <CarrinhoBotao type="button" onClick={abrirCarrinho}>
+            Carrinho ({itens.length})
+          </CarrinhoBotao>
+        </Navegacao>
+      </Conteudo>
     </HeaderContainer>
   )
 }
